@@ -3,7 +3,8 @@
 -- FDR이 밖으로 열어 둔 테이블 _G.ForeverDungeonRoutes 를 읽고, 그 함수로 체크 표시를 합니다.
 local ADDON, ns = ...
 
-local ACCENT = "|cff10d0a0"
+-- (0.1.1) 채팅 머리말 색: KQuestGuide Skin.lua(KQG.Skin)의 INK.label(0.76, 0.71, 0.62)과 같음
+local ACCENT = "|cffc2b59e"
 
 function ns.Print(msg)
   DEFAULT_CHAT_FRAME:AddMessage(ACCENT .. "[던전 도우미]|r " .. tostring(msg))

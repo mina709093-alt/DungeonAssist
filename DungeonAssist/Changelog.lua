@@ -2,6 +2,9 @@
 if not SangsuPack or not SangsuPack.RegisterChangelog then return end
 
 SangsuPack:RegisterChangelog("DungeonAssist", {
+  { ver = "0.1.1",
+    "채팅 알림의 [던전 도우미] 글자 색을 퀘스트 길잡이(KQuestGuide) 모양과 같은 색으로 바꿨습니다.",
+  },
   { ver = "0.1.0",
     "처음 만들었습니다. Forever Dungeon Routes 지도를 돕는 애드온입니다.",
     "희귀 몬스터를 잡거나 그 전리품을 열면 FDR 지도에 자동으로 체크합니다. /던전 희귀 로 켜고 끕니다.",

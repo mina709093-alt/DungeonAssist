@@ -2,6 +2,10 @@
 if not SangsuPack or not SangsuPack.RegisterChangelog then return end
 
 SangsuPack:RegisterChangelog("DungeonAssist", {
+  { ver = "0.2.0",
+    "아제로스 비서(AzerothCompanion)가 설치되어 있으면 /비서 화면에 던전 도우미 상태(희귀 자동 체크·파티 체크 맞추기·FDR)가 한 줄 나오고, 비서 모듈 목록에 붙습니다. 이 애드온의 기능은 그대로입니다.",
+    "비서가 없으면 지금과 똑같이 혼자 동작합니다.",
+  },
   { ver = "0.1.1",
     "채팅 알림의 [던전 도우미] 글자 색을 퀘스트 길잡이(KQuestGuide) 모양과 같은 색으로 바꿨습니다.",
   },

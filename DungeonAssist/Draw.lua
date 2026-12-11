@@ -205,6 +205,7 @@ local function Redraw()
   if not view or not layer then return end
   for i = 1, numLines do lines[i]:Hide() end
   numLines = 0
+  if ns.IsOff() then return end -- (0.3.0) 비서에서 끄면 그림을 지우기만 합니다(받은 그림 자료는 그대로)
   local k = view.scale
   if not k or k <= 0 or not view.key or not view.floor then return end
   local width = WIDTH / k
@@ -389,7 +390,7 @@ end
 
 local function ShowButtons(view)
   if not ui then return end
-  local show = ns.db and ns.db.drawButtons and view.key and view.floor and true or false
+  local show = not ns.IsOff() and ns.db and ns.db.drawButtons and view.key and view.floor and true or false
   ui.drawButton:SetShown(show)
   ui.clearButton:SetShown(show)
   if not show and drawMode then ns.SetDrawMode(false) end
@@ -438,6 +439,7 @@ end
 
 -- 그 던전에 들어왔을 때 파티원 그림을 받습니다.
 function ns.AskDrawings()
+  if ns.IsOff() then return false end -- (0.3.0)
   local DR = ns.GetFDR()
   if not DR or not DR.currentKey or not ns.db or not ns.db.drawShare then return false end
   Share("R\t" .. DR.currentKey)

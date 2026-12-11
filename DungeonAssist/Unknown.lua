@@ -48,7 +48,7 @@ end
 local function Decorate(view)
   if type(view) ~= "table" or type(view.stopPins) ~= "table" then return end
   local DR = ns.GetFDR()
-  local set = (DR and ns.db and ns.db.unknownMark) and UnknownSet(DR, view.key, view.route) or {}
+  local set = (DR and ns.db and ns.db.unknownMark and not ns.IsOff()) and UnknownSet(DR, view.key, view.route) or {}
   for i = 1, (view.numStops or 0) do
     local pin = view.stopPins[i]
     if pin then

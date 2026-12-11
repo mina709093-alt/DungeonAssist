@@ -179,6 +179,7 @@ frame:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
 frame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
 frame:RegisterEvent("ENCOUNTER_END")
 frame:SetScript("OnEvent", function(_, event, a1, a2, _, _, a5)
+  if ns.IsOff() then return end -- (0.3.0) 비서에서 끔
   if event == "PLAYER_TARGET_CHANGED" then
     ns.Safe(SeeUnit, "target")
   elseif event == "UPDATE_MOUSEOVER_UNIT" then

@@ -1,7 +1,7 @@
 ## Interface: 16001
-## Title: 던전 도우미
+## Title: 아제로스 비서 |cff66ccff던전 도우미|r
 ## Notes: Forever Dungeon Routes 보완: 희귀 자동 체크, 확인 못 한 우두머리 "?", 파티원과 체크 맞추기, 손그림 파티 공유, 보스 정보(Dungeon Codex) 열기
-## Version: 0.2.0
+## Version: 0.3.0
 ## Category: 상수팩
 ## OptionalDeps: ForeverDungeonRoutes, AeonDungeonJournal, DungeonMapCompanion, AzerothUnrolled, OpenMap
 ## SavedVariables: DungeonAssistDB, SangsuPackDB

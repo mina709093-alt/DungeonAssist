@@ -161,7 +161,7 @@ frame:SetScript("OnEvent", function(_, event, unit)
     handled = {}
     return
   end
-  if not ns.db or not ns.db.rareAuto or not InDungeon() then return end
+  if not ns.db or not ns.db.rareAuto or ns.IsOff() or not InDungeon() then return end
   if event == "LOOT_OPENED" then
     ns.Safe(CheckDeadUnit, "target")
     ns.Safe(ScanLoot)

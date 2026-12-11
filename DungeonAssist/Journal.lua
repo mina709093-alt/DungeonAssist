@@ -80,13 +80,13 @@ local function Editing(pin)
 end
 
 local function PinOnClick(pin, button)
-  if button ~= "RightButton" or not ns.db or not ns.db.codexButton then return end
+  if button ~= "RightButton" or not ns.db or not ns.db.codexButton or ns.IsOff() then return end
   if not pin.stop or Editing(pin) then return end
   ns.Safe(ns.OpenBossInfo, pin.stop)
 end
 
 local function PinOnEnter(pin)
-  if not ns.db or not ns.db.codexButton or not CodexReady() or Editing(pin) then return end
+  if not ns.db or not ns.db.codexButton or ns.IsOff() or not CodexReady() or Editing(pin) then return end
   if GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == pin then
     GameTooltip:AddLine("오른쪽 클릭: 보스 정보 (Dungeon Codex)", 0.06, 0.82, 0.63, true)
     GameTooltip:Show()

@@ -17,6 +17,10 @@ function ns.Safe(fn, ...)
   return ok, err
 end
 
+-- (0.3.0) 아제로스 비서에서 끄면(ns.companionOff) 희귀 자동 체크·수집·파티 맞추기·손그림·지도 "?"·보스 정보 연결이 쉽니다.
+--   코어가 없으면 항상 거짓(켜짐). 저장 자료와 설정 창·명령은 그대로입니다.
+function ns.IsOff() return ns.companionOff == true end
+
 -- 비밀값이면 nil
 local issecret = issecretvalue or function() return false end
 function ns.Plain(value)

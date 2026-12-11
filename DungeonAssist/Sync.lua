@@ -95,6 +95,7 @@ local function Pack(key, names)
 end
 
 function ns.AskParty(force)
+  if ns.IsOff() then return false end -- (0.3.0) 비서에서 끔
   local DR = Usable()
   if not DR or not DR.currentKey or not Channel() then return false end
   if not force and Now() - lastAsk < ASK_GAP then return false end
@@ -187,7 +188,7 @@ frame:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
       end)
     end
   elseif event == "CHAT_MSG_ADDON" then
-    if a1 == PREFIX then ns.Safe(OnMessage, a2, a4) end
+    if a1 == PREFIX and not ns.IsOff() then ns.Safe(OnMessage, a2, a4) end
   elseif event == "GROUP_ROSTER_UPDATE" then
     if InDungeon() then ns.Safe(ns.AskParty) end
   end

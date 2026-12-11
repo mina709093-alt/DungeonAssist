@@ -17,6 +17,7 @@ local MAX_POINTS = 400    -- 선 하나의 최대 점 수
 local MAX_STROKES = 100   -- 한 사람이 남길 수 있는 최대 선 수 (넘으면 오래된 것부터 지움)
 local PER_MSG = 20        -- 메시지 하나에 넣는 점 수
 local RESEND_GAP = 5      -- 다시 보내기 사이 최소 초
+local RESEND_MAX = 20     -- (0.3.2) 다시 보내 달라는 요청(R)에 보내는 최근 선 수(예전에는 전부, 최대 100선 × 20메시지)
 local WIDTH = 3           -- 화면에서의 선 두께
 
 local PALETTE = {
@@ -413,10 +414,16 @@ local function ResendMine(key)
   if lastResend[key] and Now() - lastResend[key] < RESEND_GAP then return end
   lastResend[key] = Now()
   local b = strokes[MyName()]
-  for _, id in ipairs(b and b.order or {}) do
-    local s = b.list[id]
-    if s and s.key == key then SendStroke(key, s) end
+  local pick = {}
+  local order = b and b.order or {}
+  for i = #order, 1, -1 do
+    local s = b.list[order[i]]
+    if s and s.key == key then
+      table.insert(pick, 1, s)
+      if #pick >= RESEND_MAX then break end
+    end
   end
+  for _, s in ipairs(pick) do SendStroke(key, s) end
 end
 
 local function OnMessage(kind, parts, sender)

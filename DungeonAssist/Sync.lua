@@ -25,29 +25,55 @@ local function Channel()
   return nil
 end
 
-local function Send(msg)
+-- 보내고 게임의 결과를 돌려줍니다: ok(pcall 성공), res(이 클라이언트는 0이 성공인 숫자)
+local function RawSend(msg)
   local ch = Channel()
   if not ch or not C_ChatInfo or not C_ChatInfo.SendAddonMessage then return false end
-  local ok = pcall(C_ChatInfo.SendAddonMessage, PREFIX, msg, ch)
+  return pcall(C_ChatInfo.SendAddonMessage, PREFIX, msg, ch)
+end
+
+local function Send(msg)
+  local ok = RawSend(msg)
   return ok
 end
 
--- 여러 메시지를 0.25초 간격으로 보냅니다(한꺼번에 보내면 게임이 막음). 그림 공유에서 씁니다.
-local QUEUE_GAP = 0.25
+-- 여러 메시지를 차례로 보냅니다(그림 공유). (0.3.2) 게임 한도(접두어마다 10개, 1초에 1개 회복)에 맞춰
+-- 처음 BURST개까지는 0.3초, 그 뒤로는 1.1초 간격. 결과 3·8(한도)이면 남겨 두고 2초 뒤 다시(5번까지),
+-- 5·10(파티 아님)이면 대기열을 비움. 예전에는 0.25초 간격에 결과를 보지 않아 긴 선 일부가 사라질 수 있었음.
+local QUEUE_GAP, SLOW_GAP, RETRY_GAP, BURST, MAX_TRIES = 0.3, 1.1, 2, 8, 5
 local queue, sending = {}, false
+local budget, budgetAt = BURST, nil
+local stat = { sent = 0, retry = 0, drop = 0, last = nil }
+local function After(sec, fn)
+  if C_Timer and C_Timer.After then C_Timer.After(sec, fn) else fn() end
+end
 local function Pump()
-  local msg = table.remove(queue, 1)
-  if not msg then sending = false return end
-  Send(msg)
-  if C_Timer and C_Timer.After then
-    C_Timer.After(QUEUE_GAP, Pump)
-  else
-    Pump()
+  local item = queue[1]
+  if not item then sending = false return end
+  if not Channel() then queue, sending = {}, false return end
+  local ok, res = RawSend(item.msg)
+  res = ns.Plain(res)
+  if ok and type(res) == "number" then stat.last = res end
+  if ok and (res == 3 or res == 8) then
+    item.tries = item.tries + 1
+    stat.retry = stat.retry + 1
+    if item.tries >= MAX_TRIES then table.remove(queue, 1) stat.drop = stat.drop + 1 end
+    After(RETRY_GAP, Pump)
+    return
+  elseif ok and (res == 5 or res == 10) then
+    queue, sending = {}, false
+    return
   end
+  table.remove(queue, 1)
+  if ok then stat.sent = stat.sent + 1 else stat.drop = stat.drop + 1 end
+  local now = Now()
+  budget = math.min(BURST, budget + (budgetAt and (now - budgetAt) or 0)) - 1
+  budgetAt = now
+  After(budget >= 1 and QUEUE_GAP or SLOW_GAP, Pump)
 end
 local function Queue(msg)
   if not Channel() then return false end
-  queue[#queue + 1] = msg
+  queue[#queue + 1] = { msg = msg, tries = 0 }
   if not sending then
     sending = true
     Pump()
@@ -56,7 +82,8 @@ local function Queue(msg)
 end
 
 ns.Comm = { Send = Send, Queue = Queue, Channel = Channel, PREFIX = PREFIX,
-  ClearQueue = function() queue, sending = {}, false end }
+  ClearQueue = function() queue, sending = {}, false end,
+  QueueSize = function() return #queue end, Stat = function() return stat end }
 
 local function Clean(s)
   return (tostring(s or ""):gsub("[\t\r\n|]", " "))
@@ -190,6 +217,7 @@ frame:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
   elseif event == "CHAT_MSG_ADDON" then
     if a1 == PREFIX and not ns.IsOff() then ns.Safe(OnMessage, a2, a4) end
   elseif event == "GROUP_ROSTER_UPDATE" then
+    if not Channel() then ns.Comm.ClearQueue() end -- (0.3.2) 파티를 떠나면 남은 그림 메시지를 버림
     if InDungeon() then ns.Safe(ns.AskParty) end
   end
 end)

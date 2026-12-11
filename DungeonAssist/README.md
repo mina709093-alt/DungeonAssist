@@ -19,7 +19,7 @@
 
 | 데이터 | 가져온 곳 | 조건 | 들어 있는 파일 |
 |---|---|---|---|
-| 던전 지도, 경로, 보스·희귀 지점, 처치 표시 (실시간) | 설치된 Forever Dungeon Routes (Checkov23)의 데이터를 읽고, 그 애드온의 체크 기능을 부름. 파일은 복사하지 않음 | MIT | `Core.lua`, `Rare.lua`, `Unknown.lua`, `Sync.lua`, `Draw.lua` |
+| 던전 지도, 경로, 보스·희귀 지점, 처치 표시 (실시간) | 설치된 Forever Dungeon Routes (Checkov23)의 데이터를 읽고, 그 애드온의 체크 기능을 부름. 파일은 복사하지 않음 | GPL-3.0-or-later (1.5.6까지 MIT) | `Core.lua`, `Rare.lua`, `Unknown.lua`, `Sync.lua`, `Draw.lua` |
 | 희귀 몬스터 npc 번호 | 게임의 공개 정보. AeonDungeonJournal 자료와 번호만 대조함 (이름·설명·그림은 가져오지 않음) | 사실 정보 | `Data/Rares.lua` |
 | 보스 전리품·능력 화면 (실시간) | 설치된 Dungeon Codex(AeonDungeonJournal)의 창을 /codex 명령으로 열고 보스 버튼을 누름. 데이터는 가져오지 않음 | GPL-2.0 (그 애드온) | `Journal.lua` |
 | 기존 자료에 없던 희귀 몬스터·우두머리 (번호, 한국어 이름, 던전, 방) | 이 애드온 사용자들이 게임에서 직접 확인해 파티·길드로 나눈 기록을 개발자가 취합 | 사용자 기록 | `Data/Found.lua` |

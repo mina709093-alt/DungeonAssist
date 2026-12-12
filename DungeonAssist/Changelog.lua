@@ -2,6 +2,9 @@
 if not SangsuPack or not SangsuPack.RegisterChangelog then return end
 
 SangsuPack:RegisterChangelog("DungeonAssist", {
+  { ver = "0.3.3",
+    "상수팩 업데이트 내역 창을 다른 창과 같은 어두운 카드 모양으로 바꿨습니다. /상수팩의 주소 복사 창은 없애고 주소를 채팅에 보여 줍니다.",
+  },
   { ver = "0.3.2",
     "손그림 공유: 긴 선이 중간에 빠지지 않게 보내는 간격을 게임 한도에 맞췄습니다(처음 몇 개는 빠르게, 그 뒤로는 1.1초 간격). 막히면 다시 보내고, 파티를 떠나면 남은 그림 메시지는 보내지 않습니다.",
     "새로 들어온 파티원이 그림을 요청하면 이 던전의 최근 선 20개만 다시 보냅니다(예전에는 전부).",
